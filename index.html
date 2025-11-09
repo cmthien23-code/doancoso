@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GreenLife - Quyên Góp Trồng Cây Xanh Trường Học</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-seedling"></i>
+            <span class="logo-text">GreenLife</span>
+          </div>
+          <nav class="nav">
+            <ul class="nav-links">
+              <li><a href="#home">Trang chủ</a></li>
+              <li><a href="#about">Giới thiệu</a></li>
+              <li><a href="#popular">Dự án</a></li>
+              <li><a href="#donate-section">Quyên góp</a></li>
+              <li>
+                <a
+                  href="#contact-modal"
+                  onclick="openModal('contact-modal');return false;"
+                  >Liên hệ</a
+                >
+              </li>
+            </ul>
+            <div class="user-menu">
+              <button class="user-menu-btn" onclick="toggleUserMenu()">
+                Tài khoản <i class="fas fa-chevron-down"></i>
+              </button>
+              <div class="user-menu-dropdown" id="user-menu-dropdown">
+                <a
+                  href="#"
+                  onclick="openModal('login-modal');toggleUserMenu();return false;"
+                  >Đăng nhập</a
+                >
+                <a
+                  href="#"
+                  onclick="openModal('progress-modal');toggleUserMenu();return false;"
+                  >Xem tiến độ</a
+                >
+                <a
+                  href="#"
+                  onclick="openModal('report-modal');toggleUserMenu();return false;"
+                  >Báo cáo minh bạch</a
+                >
+              </div>
+            </div>
+          </nav>
+          <div class="mobile-menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Chung Tay Trồng Cây Xanh Trường Học</h1>
+            <p>
+              Dự án tập trung vào việc trồng cây xanh trong khuôn viên trường
+              học. Mỗi đóng góp của bạn sẽ giúp trường học trở nên xanh mát, tạo
+              môi trường học tập trong lành cho học sinh.
+            </p>
+            <div class="hero-buttons"></div>
+            <div class="hero-stats"></div>
+          </div>
+          <div class="hero-image">
+            <!-- Double-click để thay ảnh (nhập URL). Ảnh mặc định là placeholder, có thể thay bằng đường dẫn tới assets/your-file.jpg -->
+            <img id="hero-img" data-img-key="hero" class="editable-image" src="data:image/jpeg;base64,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
+            " alt="Rừng xanh"  />
+            <div class="floating-elements"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+      <div class="container">
+        <div class="section-header">
+          <h2>Về chúng tôi</h2>
+          <p>
+            Chúng tôi là nhóm học sinh, giáo viên trường [Tên trường] cam kết
+            bảo vệ môi trường thông qua việc trồng cây xanh trong trường học.
+          </p>
+        </div>
+        <div class="about-content">
+          <div class="about-text">
+            <h3>Sứ mệnh của chúng tôi</h3>
+            <p>
+              Xây dựng môi trường học tập xanh, sạch, đẹp và nâng cao ý thức bảo
+              vệ môi trường cho học sinh.
+            </p>
+            <div class="features"></div>
+          </div>
+          <div class="about-image">
+            <img id="about-img" data-img-key="about" class="editable-image" src="/anh.jpg" alt="Trồng cây" title="Double-click để thay ảnh" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Section -->
+    <section id="popular" class="popular">
+      <div class="container">
+        <div class="section-header">
+          <h2>Các dự án nổi bật trong trường</h2>
+          <p>
+            Khám phá những dự án trồng cây được học sinh và giáo viên ủng hộ
+            nhiều nhất
+          </p>
+        </div>
+        <div class="popular-grid">
+          <div class="popular-card" onclick="selectDonation(50000)">
+            <div class="card-image">
+              <img id="popular-1" data-img-key="popular1" class="editable-image popular-thumb" src="/anh.jpg" alt="Dự án 1" title="Double-click để thay ảnh" />
+            </div>
+            <!-- <div class="card-content"></div> -->
+          </div>
+
+          <div class="popular-card" onclick="selectDonation(100000)">
+            <div class="card-image">
+              <img id="popular-2" data-img-key="popular2" class="editable-image popular-thumb" src="/anh.jpg" alt="Dự án 2" title="Double-click để thay ảnh" />
+            </div>
+            <!-- <div class="card-content">Toi la ai</div> -->
+          </div>
+
+          <div class="popular-card" onclick="selectDonation(200000)">
+            <div class="card-image">
+              <img id="popular-3" data-img-key="popular3" class="editable-image popular-thumb" src="/anh-cay-xanh-2.jpg" alt="Dự án 3" title="Double-click để thay ảnh" />
+            </div>
+            <!-- <div class="card-content"></div> -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donate Section -->
+    <section id="donate-section" class="donate-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Cùng chúng tôi trồng cây xanh trường học</h2>
+          <p>Chọn hình thức quyên góp phù hợp với bạn</p>
+        </div>
+        <div class="donate-options">
+          <div class="donate-card" onclick="createDonationCard('money',25000)">
+            <div class="donate-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <h3>25,000 VNĐ</h3>
+            <p>Trồng 1 cây non</p>
+            <span class="impact">Hấp thụ 12kg CO₂/năm</span>
+          </div>
+          <div class="donate-card featured" onclick="createDonationCard('money',50000)">
+            <div class="featured-badge">Phổ biến</div>
+            <div class="donate-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <h3>50,000 VNĐ</h3>
+            <p>Trồng 2 cây xanh</p>
+            <span class="impact">Hấp thụ 24kg CO₂/năm</span>
+          </div>
+          <div class="donate-card" onclick="createDonationCard('money',100000)">
+            <div class="donate-icon">
+              <i class="fas fa-seedling"></i>
+            </div>
+            <h3>100,000 VNĐ</h3>
+            <p>Trồng 4 cây lớn</p>
+            <span class="impact">Hấp thụ 48kg CO₂/năm</span>
+          </div>
+          <!-- Quyên góp cây giống -->
+          <div class="donate-card" onclick="createDonationCard('tree')">
+            <div class="donate-icon">
+              <i class="fas fa-leaf"></i>
+            </div>
+            <h3>Quyên góp cây giống</h3>
+            <p>Đóng góp cây giống cho trường</p>
+            <span class="impact">Góp phần phủ xanh trường học</span>
+          </div>
+          <!-- Quyên góp vật tư -->
+          <div class="donate-card" onclick="createDonationCard('supplies')">
+            <div class="donate-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3>Quyên góp vật tư</h3>
+            <p>Đóng góp đất, phân bón, dụng cụ trồng cây</p>
+            <span class="impact">Hỗ trợ hoạt động trồng cây</span>
+          </div>
+          <!-- Tình nguyện -->
+          <div class="donate-card" onclick="createDonationCard('volunteer')">
+            <div class="donate-icon">
+              <i class="fas fa-hands-helping"></i>
+            </div>
+            <h3>Tham gia tình nguyện</h3>
+            <p>Đóng góp thời gian, công sức</p>
+            <span class="impact">Cùng nhau trồng và chăm sóc cây</span>
+          </div>
+          <div class="donate-card" onclick="createDonationCard('money')">
+            <div class="donate-icon"></div>
+          </div>
+        </div>
+
+        <!-- Container để chứa các card quyên góp được tạo động -->
+        <div id="created-donations" class="created-donations"></div>
+
+        <!-- Team calculator: tính đội hỗ trợ theo số học sinh -->
+        <div class="team-calculator">
+          <label style="font-size:0.95rem; display:block; margin-bottom:6px">
+            Số học sinh / sinh viên:
+            <input
+              id="student-count"
+              type="number"
+              min="0"
+              placeholder="Ví dụ: 1000"
+              style="
+                padding: 6px;
+                border-radius: 6px;
+                border: 1px solid #e6eef0;
+                margin-left: 8px;
+                width: 140px;
+              "
+            />
+          </label>
+          <button
+            id="calc-team-btn"
+            class="btn btn-secondary"
+            style="display:inline-block;padding:8px 12px"
+          >
+            Tính đội hỗ trợ
+          </button>
+          <div
+            id="team-results"
+            class="team-results"
+            style="margin-top:12px"
+          ></div>
+        </div>
+
+        <!-- Template ẩn để clone khi cần tạo card quyên góp -->
+        <div id="donation-template" style="display:none">
+          <div class="created-card compact" data-type="{{type}}">
+            <div class="created-card-header">
+              <strong class="created-title">{{title}}</strong>
+              <button type="button" class="created-close" aria-label="Đóng">&times;</button>
+            </div>
+            <form class="created-form">
+              <!-- optional thumbnail in template -->
+              <div style="text-align:center;margin-bottom:8px">
+                <img id="template-thumb" data-img-key="template" class="editable-image" src="https://via.placeholder.com/320x160?text=Template+Image" alt="Template" style="max-width:100%;border-radius:8px" title="Double-click để thay ảnh" />
+              </div>
+
+              <!-- Trường tiền (chỉ dùng cho money type) -->
+              <div class="form-group created-amount-group" style="display:none">
+                <label style="font-size:0.85rem">Số tiền (VNĐ):</label>
+                <input type="number" class="created-amount-input" min="10000" />
+              </div>
+
+              <!-- Thông tin chuyển khoản người gửi (hiện cho money) -->
+              <div class="form-group payment-transfer-group" style="display:none">
+                <label style="font-size:0.85rem">Số tài khoản người gửi (STK):</label>
+                <input type="text" class="created-sender-account" />
+                <label style="font-size:0.85rem">Ngân hàng người gửi:</label>
+                <select class="created-sender-bank-select" style="padding:6px;border-radius:6px">
+                  <option value="">-- Chọn ngân hàng --</option>
+                  <option value="Vietcombank">Vietcombank</option>
+                  <option value="VietinBank">VietinBank</option>
+                  <option value="BIDV">BIDV</option>
+                  <option value="Agribank">Agribank</option>
+                  <option value="Techcombank">Techcombank</option>
+                  <option value="MB Bank">MB Bank</option>
+                  <option value="ACB">ACB</option>
+                  <option value="Sacombank">Sacombank</option>
+                  <option value="VPBank">VPBank</option>
+                  <option value="TPBank">TPBank</option>
+                  <option value="Other">Khác...</option>
+                </select>
+                <input type="text" class="created-sender-bank-other" placeholder="Nhập tên ngân hàng (nếu chọn Khác)" style="display:none;margin-top:6px" />
+              </div>
+
+              <!-- Thông tin nơi nhận (hiển thị cố định cho money) -->
+              <div class="form-group created-recipient-info" style="display:none">
+                <label style="font-size:0.85rem">Thông tin nơi nhận:</label>
+                <div style="background:#f0fdf4;padding:8px;border-radius:8px;font-size:0.9rem">
+                  <p style="margin:0"><strong>Số tài khoản:</strong> 123456789</p>
+                  <p style="margin:0"><strong>Ngân hàng:</strong> Ngân hàng TMCP XYZ</p>
+                  <p style="margin:0"><strong>Chủ TK:</strong> GreenLife Trường [Tên trường]</p>
+                </div>
+              </div>
+
+              <!-- Số cây (tự động quy đổi) -->
+              <div class="form-group created-tree-group" style="display:none">
+                <label style="font-size:0.85rem">Số cây quy đổi:</label>
+                <div class="created-tree-display" style="font-weight:600;color:#16a34a">0 cây</div>
+              </div>
+
+              <!-- Dành cho cây giống / vật tư / tình nguyện -->
+              <div class="form-group created-generic-group" style="display:none">
+                <label class="created-generic-label" style="font-size:0.85rem"></label>
+                <input type="text" class="created-generic-input" />
+              </div>
+
+              <!-- Thông tin người gửi khác (ẩn khi money) -->
+              <div class="created-person-group">
+                <div class="created-row" style="display:flex;gap:8px;">
+                  <div class="form-group" style="flex:1">
+                    <label style="font-size:0.85rem">Họ và tên:</label>
+                    <input type="text" class="created-name" />
+                  </div>
+                  <div class="form-group" style="flex:1">
+                    <label style="font-size:0.85rem">Liên hệ:</label>
+                    <input type="text" class="created-contact" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label style="font-size:0.85rem">Ghi chú (tuỳ chọn):</label>
+                  <textarea class="created-note" rows="2"></textarea>
+                </div>
+              </div>
+
+              <button class="btn btn-primary created-submit" type="submit" style="padding:8px 12px;font-size:0.95rem">Gửi</button>
+              <div class="created-thank" style="display:none;color:#009688;font-weight:600;margin-top:8px;font-size:0.95rem">
+                Cảm ơn! Chúng tôi sẽ liên hệ xác nhận.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Đăng nhập</h2>
+          <span class="close" onclick="closeModal('login-modal')">&times;</span>
+        </div>
+        <form class="form" id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email:</label>
+            <input type="email" id="login-email" name="login-email" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Mật khẩu:</label>
+            <input
+              type="password"
+              id="login-password"
+              name="login-password"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Đăng nhập</button>
+          <p class="form-footer">Chưa có tài khoản? <a href="#">Đăng ký</a></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Donate Modal -->
+    <div id="donate-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Quyên góp trồng cây</h2>
+          <span class="close" onclick="closeModal('donate-modal')"
+            >&times;</span
+          >
+        </div>
+        <div class="donate-info">
+          <div class="tree-cost"></div>
+        </div>
+        <form class="form" id="donate-form">
+          <div class="form-group">
+            <label for="donate-name">Họ và tên:</label>
+            <input type="text" id="donate-name" name="donate-name" required />
+          </div>
+          <div class="form-group">
+            <label for="donate-email">Email:</label>
+            <input
+              type="email"
+              id="donate-email"
+              name="donate-email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="donate-amount">Số tiền quyên góp (VNĐ):</label>
+            <input
+              type="number"
+              id="donate-amount"
+              name="donate-amount"
+              min="10000"
+              required
+              oninput="updateTreeCount()"
+            />
+          </div>
+          <div class="form-group">
+            <label>Số cây xanh quy đổi:</label>
+            <div
+              id="tree-count-display"
+              style="font-weight: 600; color: #16a34a"
+            >
+              0 cây
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="donate-note">Ghi chú (tuỳ chọn):</label>
+            <textarea id="donate-note" name="donate-note"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="sender-account">Số tài khoản người gửi:</label>
+            <input
+              type="text"
+              id="sender-account"
+              name="sender-account"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="sender-bank">Ngân hàng người gửi:</label>
+            <input type="text" id="sender-bank" name="sender-bank" required />
+          </div>
+          <div class="form-group">
+            <label>Thông tin chuyển khoản người nhận:</label>
+            <div
+              style="
+                background: #f0fdf4;
+                padding: 1rem;
+                border-radius: 10px;
+                margin-bottom: 1rem;
+              "
+            >
+              <p><strong>Số tài khoản:</strong> 123456789</p>
+              <p><strong>Ngân hàng:</strong> Ngân hàng TMCP XYZ</p>
+              <p>
+                <strong>Chủ tài khoản:</strong> GreenLife Trường [Tên trường]
+              </p>
+              <p>
+                <em
+                  >Vui lòng ghi rõ họ tên và nội dung quyên góp khi chuyển
+                  khoản.</em
+                >
+              </p>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Gửi quyên góp</button>
+          <div
+            class="form-footer"
+            id="donate-thank"
+            style="display: none; color: #009688; font-weight: 600"
+          >
+            Cảm ơn bạn đã đóng góp! Chúng tôi sẽ liên hệ xác nhận trong thời
+            gian sớm nhất.
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Quyên góp cây giống -->
+    <div id="donate-tree-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Quyên góp cây giống</h2>
+          <span class="close" onclick="closeModal('donate-tree-modal')"
+            >&times;</span
+          >
+        </div>
+        <form class="form" id="donate-tree-form">
+          <div class="form-group">
+            <label for="tree-type">Loại cây giống:</label>
+            <input
+              type="text"
+              id="tree-type"
+              name="tree-type"
+              placeholder="Nhập loại cây bạn muốn tặng"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="tree-quantity">Số lượng:</label>
+            <input
+              type="number"
+              id="tree-quantity"
+              name="tree-quantity"
+              min="1"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Gửi quyên góp</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Quyên góp vật tư -->
+    <div id="donate-supplies-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Quyên góp vật tư</h2>
+          <span class="close" onclick="closeModal('donate-supplies-modal')"
+            >&times;</span
+          >
+        </div>
+        <form class="form" id="donate-supplies-form">
+          <div class="form-group">
+            <label for="supplies-type">Loại vật tư:</label>
+            <input
+              type="text"
+              id="supplies-type"
+              name="supplies-type"
+              placeholder="Ví dụ: đất, phân bón, dụng cụ..."
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="supplies-quantity">Số lượng:</label>
+            <input
+              type="text"
+              id="supplies-quantity"
+              name="supplies-quantity"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Gửi quyên góp</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal Tình nguyện -->
+    <div id="volunteer-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Đăng ký tình nguyện</h2>
+          <span class="close" onclick="closeModal('volunteer-modal')"
+            >&times;</span
+          >
+        </div>
+        <form class="form" id="volunteer-form">
+          <div class="form-group">
+            <label for="volunteer-name">Họ và tên:</label>
+            <input
+              type="text"
+              id="volunteer-name"
+              name="volunteer-name"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="volunteer-contact">Liên hệ:</label>
+            <input
+              type="text"
+              id="volunteer-contact"
+              name="volunteer-contact"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="volunteer-time">Thời gian có thể tham gia:</label>
+            <input
+              type="text"
+              id="volunteer-time"
+              name="volunteer-time"
+              placeholder="Ví dụ: chiều thứ 7, sáng chủ nhật..."
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary">Đăng ký</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contact-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Gửi tin nhắn</h2>
+          <span class="close" onclick="closeModal('contact-modal')"
+            >&times;</span
+          >
+        </div>
+        <form class="form" id="contact-form">
+          <div class="form-group">
+            <label for="contact-name">Họ và tên:</label>
+            <input type="text" id="contact-name" name="contact-name" required />
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Email:</label>
+            <input
+              type="email"
+              id="contact-email"
+              name="contact-email"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="contact-message">Nội dung:</label>
+            <textarea
+              id="contact-message"
+              name="contact-message"
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Gửi</button>
+          <div
+            class="form-footer"
+            id="contact-thank"
+            style="display: none; color: #009688; font-weight: 600"
+          >
+            Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi trong thời gian sớm
+            nhất.
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="success-message" class="success-message">
+      <div class="success-content">
+        <i class="fas fa-check-circle"></i>
+        <div>
+          <h4>Thành công!</h4>
+          <p id="success-text">Cảm ơn bạn đã đóng góp!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Tiến độ -->
+    <div id="progress-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Tiến độ quyên góp</h2>
+          <span class="close" onclick="closeModal('progress-modal')"
+            >&times;</span
+          >
+        </div>
+        <div class="form" style="text-align: center">
+          <div style="margin-bottom: 1.5rem">
+            <strong>Tổng số tiền đã quyên góp:</strong>
+            <span id="progress-total-money">2.500.000 VNĐ</span>
+          </div>
+          <div style="margin-bottom: 1.5rem">
+            <strong>Tổng số cây xanh đã trồng:</strong>
+            <span id="progress-total-tree">100 cây</span>
+          </div>
+          <div style="margin-bottom: 1.5rem">
+            <strong>Mốc sử dụng tiền:</strong>
+            <ul style="text-align: left; display: inline-block; margin: 0 auto">
+              <li>
+                Đạt 2.500.000 VNĐ: Đã mua 100 cây giống (có hóa đơn minh chứng)
+              </li>
+              <li>Đạt 1.200.000 VNĐ: Đã mua phân bón, dụng cụ</li>
+              <li>Đạt 800.000 VNĐ: Đã tổ chức hoạt động trồng cây</li>
+            </ul>
+          </div>
+          <div style="color: #6b7280; font-size: 0.95rem">
+            (Thông tin minh hoạ, có thể cập nhật động bằng JS hoặc từ dữ liệu
+            thực tế)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Báo cáo minh bạch -->
+    <div id="report-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Báo cáo minh bạch</h2>
+          <span class="close" onclick="closeModal('report-modal')"
+            >&times;</span
+          >
+        </div>
+        <div class="form" style="text-align: left">
+          <h3>Mốc sử dụng tiền & hoạt động</h3>
+          <ul style="margin-bottom: 1.5rem">
+            <li>
+              Đạt 2.500.000 VNĐ: Đã mua 100 cây giống (hóa đơn, ảnh minh chứng)
+            </li>
+            <li>
+              Đạt 1.200.000 VNĐ: Đã mua phân bón, dụng cụ (hóa đơn, ảnh minh
+              chứng)
+            </li>
+            <li>
+              Đạt 800.000 VNĐ: Đã tổ chức hoạt động trồng cây (ảnh hoạt động)
+            </li>
+          </ul>
+          <h3>Hình ảnh minh chứng</h3>
+          <div
+            style="
+              display: flex;
+              gap: 10px;
+              margin-bottom: 1.5rem;
+              overflow-x: auto;
+              max-width: 100%;
+            "
+          >
+            <img
+              src="https://via.placeholder.com/80x60?text=HoaDon1"
+              alt="Hóa đơn"
+              style="border-radius: 6px; box-shadow: 0 2px 8px #ccc"
+            />
+            <img
+              src="https://via.placeholder.com/80x60?text=HoaDon2"
+              alt="Hóa đơn"
+              style="border-radius: 6px; box-shadow: 0 2px 8px #ccc"
+            />
+            <img
+              src="https://via.placeholder.com/80x60?text=TruongCay"
+              alt="Trồng cây"
+              style="border-radius: 6px; box-shadow: 0 2px 8px #ccc"
+            />
+            <img
+              src="https://via.placeholder.com/80x60?text=HoatDong"
+              alt="Hoạt động"
+              style="border-radius: 6px; box-shadow: 0 2px 8px #ccc"
+            />
+          </div>
+          <h3>Xác nhận từ nhà trường</h3>
+          <p style="color: #15803d; font-weight: 600">
+            Trường ABC xác nhận đã nhận đủ số cây giống và vật tư, các hoạt động
+            đã thực hiện đúng mục đích.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Giới thiệu</h3>
+            <p>
+              Dự án GreenLife hướng tới xây dựng môi trường học tập xanh, sạch,
+              đẹp cho trường học.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Dự án</h3>
+            <ul>
+              <li><a href="#popular">Trồng cây sân trường</a></li>
+              <li><a href="#popular">Vườn sinh thái</a></li>
+              <li><a href="#popular">Góc xanh lớp học</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Quyên góp</h3>
+            <ul>
+              <li><a href="#donate-section">Quyên góp tiền</a></li>
+              <li><a href="#donate-section">Quyên góp cây giống</a></li>
+              <li><a href="#donate-section">Quyên góp vật tư</a></li>
+            </ul>
+          </div>
+          <div class="footer-section contact-info">
+            <h3>Liên hệ</h3>
+            <p>
+              <i class="fas fa-map-marker-alt"></i> Địa chỉ: 123 Đường Xanh,
+              Quận 1, TP.HCM
+            </p>
+            <p><i class="fas fa-phone"></i> Điện thoại: 0123 456 789</p>
+            <p>
+              <i class="fas fa-envelope"></i> Email: greenlife@truongabc.edu.vn
+            </p>
+            <!-- <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 GreenLife. Tất cả quyền được bảo lưu.</p>
+        </div> -->
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Thêm: tự động gán ảnh đính kèm vào các ảnh placeholder trên trang -->
+    <script>
+      (function () {
+        // Đường dẫn tới ảnh bạn đã lưu (hãy đảm bảo bạn đã lưu ảnh đính kèm theo đường dẫn này)
+        const REPLACEMENT_IMG = 'assets/forest.jpg';
+
+        function isPlaceholderSrc(src) {
+          if (!src) return true;
+          return /via\.placeholder\.com|placeholder\.com|data:image\/png/.test(src);
+        }
+
+        function replaceEditableImages() {
+          document.querySelectorAll('.editable-image').forEach(img => {
+            try {
+              // chỉ thay ảnh nếu hiện đang là placeholder hoặc rỗng
+              if (isPlaceholderSrc(img.src)) {
+                img.src = REPLACEMENT_IMG;
+              }
+            } catch (e) {
+              // im lặng nếu lỗi
+            }
+          });
+        }
+
+        // Thực hiện khi DOM sẵn sàng
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', replaceEditableImages);
+        } else {
+          replaceEditableImages();
+        }
+      })();
+    </script>
+  </body>
+</html>
+              Quận 1, TP.HCM
+            </p>
+            <p><i class="fas fa-phone"></i> Điện thoại: 0123 456 789</p>
+            <p>
+              <i class="fas fa-envelope"></i> Email: greenlife@truongabc.edu.vn
+            </p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 GreenLife. Tất cả quyền được bảo lưu.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <!-- Thêm: tự động gán ảnh đính kèm vào các ảnh placeholder trên trang -->
+    <script>
+      (function () {
+        // Đường dẫn tới ảnh bạn đã lưu (hãy đảm bảo bạn đã lưu ảnh đính kèm theo đường dẫn này)
+        const REPLACEMENT_IMG = 'assets/forest.jpg';
+
+        function isPlaceholderSrc(src) {
+          if (!src) return true;
+          return /via\.placeholder\.com|placeholder\.com|data:image\/png/.test(src);
+        }
+
+        function replaceEditableImages() {
+          document.querySelectorAll('.editable-image').forEach(img => {
+            try {
+              // chỉ thay ảnh nếu hiện đang là placeholder hoặc rỗng
+              if (isPlaceholderSrc(img.src)) {
+                img.src = REPLACEMENT_IMG;
+              }
+            } catch (e) {
+              // im lặng nếu lỗi
+            }
+          });
+        }
+
+        // Thực hiện khi DOM sẵn sàng
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', replaceEditableImages);
+        } else {
+          replaceEditableImages();
+        }
+      })();
+    </script>
+  </body>
+</html>
